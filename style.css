@@ -1,0 +1,614 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Login Screen Styles */
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, #0a0a0a 1px, transparent 1px),
+        linear-gradient(to bottom, #0a0a0a 1px, transparent 1px);
+    background-size: 4rem 4rem;
+}
+
+.login-bg-gradient-1 {
+    position: absolute;
+    top: 5rem;
+    left: 5rem;
+    width: 24rem;
+    height: 24rem;
+    background: rgba(6, 182, 212, 0.2);
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: pulse 2s infinite;
+}
+
+.login-bg-gradient-2 {
+    position: absolute;
+    bottom: 5rem;
+    right: 5rem;
+    width: 24rem;
+    height: 24rem;
+    background: rgba(168, 85, 247, 0.2);
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: pulse 2s infinite;
+    animation-delay: 0.7s;
+}
+
+.login-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 28rem;
+}
+
+.login-card {
+    background: rgba(24, 24, 27, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(6, 182, 212, 0.5);
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(6, 182, 212, 0.2);
+    padding: 2rem;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-title {
+    font-size: 2.25rem;
+    font-weight: bold;
+    background: linear-gradient(to right, #06b6d4, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+    color: #a1a1aa;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    color: #a1a1aa;
+    margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #06b6d4;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    background: rgba(39, 39, 42, 0.5);
+    border: 1px solid #3f3f46;
+    border-radius: 0.5rem;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: #06b6d4;
+}
+
+.form-input::placeholder {
+    color: #71717a;
+}
+
+.btn {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #06b6d4, #a855f7);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, #0891b2, #9333ea);
+}
+
+.btn-secondary {
+    border: 1px solid #3f3f46;
+    color: #d4d4d8;
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    border-color: #06b6d4;
+    color: #fff;
+}
+
+.divider {
+    position: relative;
+    margin: 1.5rem 0;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+}
+
+.divider::before {
+    width: 100%;
+    border-top: 1px solid #3f3f46;
+}
+
+.divider-text {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.divider-text span {
+    padding: 0 1rem;
+    background: rgba(24, 24, 27, 0.8);
+    color: #71717a;
+    font-size: 0.875rem;
+}
+
+.error-message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    border-radius: 0.5rem;
+    color: #fca5a5;
+    font-size: 0.875rem;
+}
+
+.hint-text {
+    font-size: 0.75rem;
+    color: #71717a;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.footer-divider {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #27272a;
+}
+
+.footer-text {
+    text-align: center;
+    color: #52525b;
+    font-size: 0.875rem;
+    margin-top: 1.5rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Chat Interface Styles */
+.chat-interface {
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+    padding: 1rem;
+}
+
+.chat-container {
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chat-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(to right, #06b6d4, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.status-connected {
+    color: #4ade80;
+}
+
+.status-disconnected {
+    color: #f87171;
+}
+
+.status-text {
+    font-size: 0.875rem;
+}
+
+.chat-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.control-btn {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.control-btn-default {
+    background: #27272a;
+    color: #a1a1aa;
+}
+
+.control-btn-default:hover {
+    color: #fff;
+}
+
+.control-btn-active {
+    color: #4ade80;
+}
+
+.control-btn-muted {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.game-state-card {
+    background: rgba(24, 24, 27, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid #27272a;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+.game-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: rgba(39, 39, 42, 0.5);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.stat-label {
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.players-section {
+    margin-top: 1.5rem;
+}
+
+.section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.player-card {
+    background: rgba(39, 39, 42, 0.5);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.player-status-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+}
+
+.status-alive {
+    background: #4ade80;
+}
+
+.status-dead {
+    background: #f87171;
+}
+
+.player-badges {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.badge-impostor {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.badge-vent {
+    background: rgba(168, 85, 247, 0.2);
+    color: #d8b4fe;
+}
+
+.player-position {
+    font-size: 0.875rem;
+    color: #a1a1aa;
+}
+
+.waiting-state {
+    text-align: center;
+    padding: 3rem;
+}
+
+.waiting-text {
+    color: #a1a1aa;
+    margin-bottom: 0.5rem;
+}
+
+.waiting-hint {
+    font-size: 0.875rem;
+    color: #71717a;
+}
+
+/* Download Page Styles */
+.download-page {
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.download-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, #0a0a0a 1px, transparent 1px),
+        linear-gradient(to bottom, #0a0a0a 1px, transparent 1px);
+    background-size: 4rem 4rem;
+}
+
+.download-container {
+    position: relative;
+    z-index: 10;
+    max-width: 64rem;
+    margin: 0 auto;
+}
+
+.download-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.back-btn {
+    padding: 0.5rem;
+    color: #a1a1aa;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.back-btn:hover {
+    color: #fff;
+}
+
+.download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.download-card {
+    background: rgba(24, 24, 27, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid #27272a;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 0.2s;
+}
+
+.download-card:hover {
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+}
+
+.platform-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.platform-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.platform-desc {
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.download-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.file-size {
+    font-size: 0.75rem;
+    color: #71717a;
+}
+
+.download-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.download-btn:hover {
+    opacity: 0.9;
+}
+
+.features-card {
+    margin-top: 3rem;
+    background: rgba(24, 24, 27, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid #27272a;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #a1a1aa;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.feature-icon {
+    color: #06b6d4;
+    margin-top: 0.25rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Utility Classes */
+.icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .game-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .download-grid {
+        grid-template-columns: 1fr;
+    }
+}
